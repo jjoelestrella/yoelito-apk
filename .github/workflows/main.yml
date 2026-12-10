@@ -1,0 +1,33 @@
+      - name: Instalar SDK Android
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+
+          export ANDROID_HOME="${ANDROID_HOME:-$HOME/android-sdk}"
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+
+          mkdir -p "$ANDROID_HOME/cmdline-tools"
+
+          if ! command -v sdkmanager >/dev/null 2>&1; then
+            echo "Buscando sdkmanager..."
+
+            SDKMANAGER=$(find "$ANDROID_HOME" \
+              /usr/local/lib/android/sdk \
+              -type f -name sdkmanager 2>/dev/null | head -n 1)
+
+            if [ -n "$SDKMANAGER" ]; then
+              export PATH="$(dirname "$SDKMANAGER"):$PATH"
+            else
+              echo "::error::No se encontró sdkmanager"
+              exit 1
+            fi
+          fi
+
+          sdkmanager --version
+          yes | sdkmanager --licenses || true
+
+          sdkmanager \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
+
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
