@@ -1,6 +1,4 @@
-      - name: Instalar SDK Android
-        run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
+defaults:
 
           export ANDROID_HOME="${ANDROID_HOME:-$HOME/android-sdk}"
           export ANDROID_SDK_ROOT="$ANDROID_HOME"
